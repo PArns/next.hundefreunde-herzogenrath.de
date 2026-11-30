@@ -21,7 +21,7 @@
     "@fullcalendar/google-calendar": "^6.1.22",
     "@fullcalendar/list": "^6.1.22",
     "@fullcalendar/multimonth": "^6.1.22",
-    "@fullcalendar/react": "^6.1.22",
+    "@fullcalendar/react": "^7.1.5",
     "@fullcalendar/timegrid": "^6.1.22",
     "@headlessui/react": "^2.2.10",
     "@heroicons/react": "^2.2.0",
