@@ -10,6 +10,7 @@ import {
   GetAllBlogPostSlugs,
   GetBlogPostBySlug,
 } from "@/data-provider/contentful/provider/blog-post-provider";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -47,8 +48,13 @@ export async function generateMetadata({
     metadataBase: config.baseUrl,
     title: `${post.title}`,
     description: post.excerpt,
+    alternates: {
+      canonical: `/aktuelles/artikel/${slug}`,
+    },
     openGraph: {
+      ...sharedOpenGraph,
       type: "article",
+      title: post.title,
       description: post.excerpt,
       publishedTime: post.publishedAt.toISOString(),
       url: `${config.baseUrl}aktuelles/artikel/${slug}`,

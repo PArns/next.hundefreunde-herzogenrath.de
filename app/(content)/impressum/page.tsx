@@ -7,6 +7,9 @@ export function generateMetadata() {
   return {
     title: "Impressum",
     description: "Unsere Adresse, Rechtliches und mehr",
+    alternates: {
+      canonical: "/impressum",
+    },
   };
 }
 
