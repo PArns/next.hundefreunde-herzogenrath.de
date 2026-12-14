@@ -29,8 +29,8 @@ importers:
         specifier: ^16.2.2
         version: 16.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@contentful/rich-text-types':
-        specifier: ^17.2.7
-        version: 17.2.7
+        specifier: ^17.3.0
+        version: 17.3.0
       '@fullcalendar/google-calendar':
         specifier: ^7.1.5
         version: 7.1.5(temporal-polyfill@1.0.9)
@@ -207,8 +207,8 @@ packages:
       react: ^16.8.6 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.6 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@contentful/rich-text-types@17.2.7':
-    resolution: {integrity: sha512-aIdozk8vk5gsYcallOrwEiL6+GSlMXZorDOmiVELfpbVaXMJPJPlf2CBw3LUzviAqCw0UPQcKHHCwG7SdY7u5w==}
+  '@contentful/rich-text-types@17.3.0':
+    resolution: {integrity: sha512-T9XL3iaoevHmw09oCsXdVW5ORUK2DWj4wQXiLoqi37lzelnmidMSUo4DQ4D9FfSG0i9uBzhGAjTRWcv9KXklKg==}
     engines: {node: '>=20.0.0'}
 
   '@emnapi/runtime@1.11.3':
@@ -2636,11 +2636,11 @@ snapshots:
 
   '@contentful/rich-text-react-renderer@16.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@contentful/rich-text-types': 17.2.7
+      '@contentful/rich-text-types': 17.3.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@contentful/rich-text-types@17.2.7': {}
+  '@contentful/rich-text-types@17.3.0': {}
 
   '@emnapi/runtime@1.11.3':
     dependencies:
@@ -3527,7 +3527,7 @@ snapshots:
   contentful@11.12.10:
     dependencies:
       '@contentful/content-source-maps': 0.12.3
-      '@contentful/rich-text-types': 17.2.7
+      '@contentful/rich-text-types': 17.3.0
       axios: 1.22.0
       contentful-resolve-response: 2.0.1
       contentful-sdk-core: 10.0.0
