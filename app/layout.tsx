@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import PageBaseConfiguration from "@/configuration";
+import { sharedOpenGraph } from "@/configuration/metadata";
 
 import "@/app/globals.css";
 import "@/app/body.css";
@@ -37,21 +38,12 @@ export function generateMetadata(): Readonly<Metadata> {
         template: `%s - Die Hundeschule in der Städteregion Aachen | Hundefreunde Herzogenrath e.V`,
       },
       description: config.description,
-      locale: "de-DE",
-      siteName: "Hundefreunde Herzogenrath e.V.",
+      ...sharedOpenGraph,
       type: "website",
-      images: {
-        url: "/jumbotron/gruppe.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Hundefreunde Herzogenrath - Hundetraining Gruppe",
-      },
     },
+    // Next.js fills the remaining twitter tags from each page's openGraph
     twitter: {
       card: "summary_large_image",
-      title: config.title,
-      description: config.description,
-      images: ["/jumbotron/gruppe.jpg"],
     },
   };
 }
