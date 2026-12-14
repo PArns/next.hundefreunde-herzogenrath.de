@@ -8,6 +8,7 @@ import {
   GetAllGallerySlugs,
   GetGalleryBySlug,
 } from "@/data-provider/contentful/provider/gallery-provider";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -46,8 +47,13 @@ export async function generateMetadata({
     metadataBase: config.baseUrl,
     title: `${post.name}`,
     description: post.description,
+    alternates: {
+      canonical: `/bilder/${slug}`,
+    },
     openGraph: {
+      ...sharedOpenGraph,
       type: "article",
+      title: post.name,
       description: post.description,
       publishedTime: post.date.toISOString(),
       url: `${config.baseUrl}bilder/${slug}`,

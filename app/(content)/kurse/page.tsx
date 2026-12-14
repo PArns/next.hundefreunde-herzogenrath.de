@@ -1,5 +1,6 @@
 import ContentBox from "@/components/layout/default-box";
 import Link from "next/link";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import Kurs from "@/components/kurs";
 import Calendar from "@/components/calendar";
 import PageBaseConfiguration from "@/configuration";
@@ -24,10 +25,14 @@ export function generateMetadata() {
       "Hundefreunde Herzogenrath Kurse",
     ],
     openGraph: {
-      title: "Hundetraining Kurse - Hundefreunde Herzogenrath",
+      ...sharedOpenGraph,
+      title: { absolute: "Hundetraining Kurse - Hundefreunde Herzogenrath" },
       description:
         "Welpen, Anfänger, BGVP und Leistungskurse - Professionelles Hundetraining samstags in Herzogenrath.",
       type: "website",
+    },
+    alternates: {
+      canonical: "/kurse",
     },
   };
 }
