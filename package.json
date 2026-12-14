@@ -14,7 +14,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@contentful/rich-text-react-renderer": "^16.2.2",
+    "@contentful/rich-text-react-renderer": "^16.3.0",
     "@contentful/rich-text-types": "^17.2.7",
     "@fullcalendar/google-calendar": "^7.1.5",
     "@fullcalendar/react": "^7.1.5",
