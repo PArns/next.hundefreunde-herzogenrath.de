@@ -6,6 +6,7 @@ import {
   GetAllBlogPostSlugs,
   GetBlogPosts,
 } from "@/data-provider/contentful/provider/blog-post-provider";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import Motds from "@/sections/motd";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,11 +19,19 @@ export async function generateMetadata({
   params: Promise<{ pageNr: string }>;
 }): Promise<Metadata> {
   const { pageNr } = await params;
+  const title = "Aktuelles rund um die Hundefreunde";
+  const description =
+    "Hier findet ihr alle aktuellen Neuigkeiten rund um die Hundefreunde Herzogenrath e.V.";
 
   return {
-    title: "Aktuelles rund um die Hundefreunde",
-    description:
-      "Hier findet ihr alle aktuellen Neuigkeiten rund um die Hundefreunde Herzogenrath e.V.",
+    title,
+    description,
+    openGraph: {
+      ...sharedOpenGraph,
+      title,
+      description,
+      type: "website",
+    },
     alternates: {
       // Seite 1 ist inhaltsgleich mit /aktuelles
       canonical: +pageNr > 1 ? `/aktuelles/seite/${pageNr}` : "/aktuelles",

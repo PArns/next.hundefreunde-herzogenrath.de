@@ -1,5 +1,6 @@
 import ContentBox from "@/components/layout/default-box";
 import Anfahrt from "@/sections/anfahrt";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import Kurse from "@/sections/kurse";
 import Motds from "@/sections/motd";
 import Link from "next/link";
@@ -20,10 +21,14 @@ export function generateMetadata() {
       "Training samstags",
     ],
     openGraph: {
-      title: "Anfahrt & Kontakt - Hundefreunde Herzogenrath",
+      ...sharedOpenGraph,
+      title: { absolute: "Anfahrt & Kontakt - Hundefreunde Herzogenrath" },
       description:
         "Besucht uns für eine kostenlose Probestunde in Herzogenrath, Grenzstr. 9",
       type: "website",
+    },
+    alternates: {
+      canonical: "/anfahrt",
     },
   };
 }

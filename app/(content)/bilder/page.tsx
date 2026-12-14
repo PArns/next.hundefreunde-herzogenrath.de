@@ -1,5 +1,6 @@
 import GalleryCard from "@/components/gallery-card";
 import ContentBox from "@/components/layout/default-box";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import {
   GetGalleries,
   ImageGallery,
@@ -23,10 +24,16 @@ export function generateMetadata() {
       "Herzogenrath Hundeverein Bilder",
     ],
     openGraph: {
-      title: "Training & Veranstaltungen - Hundefreunde Herzogenrath",
+      ...sharedOpenGraph,
+      title: {
+        absolute: "Training & Veranstaltungen - Hundefreunde Herzogenrath",
+      },
       description:
         "Bilder von unserem Hundetraining und Events in Herzogenrath",
       type: "website",
+    },
+    alternates: {
+      canonical: "/bilder",
     },
   };
 }

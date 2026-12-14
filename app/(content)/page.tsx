@@ -1,5 +1,6 @@
 import ContentBox from "@/components/layout/default-box";
 import Anfahrt from "@/sections/anfahrt";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import Bilder from "@/sections/bilder";
 import Kurse from "@/sections/kurse";
 import Motds from "@/sections/motd";
@@ -28,8 +29,11 @@ export function generateMetadata(): Readonly<Metadata> {
       "Städteregion Aachen",
     ],
     openGraph: {
-      title:
-        "Hundefreunde Herzogenrath e.V. - Die Hundeschule in der Städteregion Aachen",
+      ...sharedOpenGraph,
+      title: {
+        absolute:
+          "Hundefreunde Herzogenrath e.V. - Die Hundeschule in der Städteregion Aachen",
+      },
       description:
         "Seit 1996 bieten wir professionelle Hundeausbildung mit erfahrenen Trainern. Besucht uns für eine kostenlose Probestunde!",
       type: "website",

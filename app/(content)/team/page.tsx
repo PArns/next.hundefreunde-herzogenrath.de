@@ -1,5 +1,6 @@
 import ContentBox from "@/components/layout/default-box";
 import TeamMember, { Member } from "@/components/team-member";
+import { sharedOpenGraph } from "@/configuration/metadata";
 import Age from "@/components/age";
 import Motds from "@/sections/motd";
 
@@ -20,10 +21,14 @@ export function generateMetadata() {
       "BGVP Trainer",
     ],
     openGraph: {
-      title: "Unser Trainerteam - Hundefreunde Herzogenrath",
+      ...sharedOpenGraph,
+      title: { absolute: "Unser Trainerteam - Hundefreunde Herzogenrath" },
       description:
         "Erfahrene und ehrenamtliche Hundetrainer mit jahrelanger Expertise in der Hundeerziehung.",
       type: "website",
+    },
+    alternates: {
+      canonical: "/team",
     },
   };
 }
