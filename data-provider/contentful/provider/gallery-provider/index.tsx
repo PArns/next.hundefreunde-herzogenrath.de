@@ -106,11 +106,14 @@ export interface GallerySlug {
 }
 
 export async function GetAllGallerySlugs(): Promise<GallerySlug[]> {
+  // Contentful returns only 100 items without an explicit limit; 1000 is its maximum.
   const query = `query {
     imageGalleryCollection(
-        order: date_DESC) {
+        order: date_DESC,
+        limit: 1000) {
           items {
             slug
+            date
           }
         }
     }`;
