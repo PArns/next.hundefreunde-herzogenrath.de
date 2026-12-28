@@ -179,9 +179,11 @@ export interface BlogPostSlug {
 }
 
 export async function GetAllBlogPostSlugs(): Promise<BlogPostSlug[]> {
+  // Contentful returns only 100 items without an explicit limit; 1000 is its maximum.
   const query = `query {
     blogPostCollection(
-        order: publishedAt_DESC) {
+        order: publishedAt_DESC,
+        limit: 1000) {
           items {
             slug
             publishedAt
